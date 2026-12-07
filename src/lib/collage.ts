@@ -282,7 +282,7 @@ export function drawCollage(
 
   if (options.gridLines && cells.length > 1) {
     ctx.save();
-    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.strokeStyle = "rgba(212, 178, 112, 0.6)";
     ctx.lineWidth = Math.max(1, width / 800);
     for (const cell of cells) {
       ctx.strokeRect(cell.x + 0.5, cell.y + 0.5, cell.w - 1, cell.h - 1);

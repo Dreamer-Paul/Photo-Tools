@@ -3,6 +3,14 @@ import type { Crop, ImageItem } from "@/types";
 import { clamp, croppedSize } from "@/lib/images";
 import { useFitBox } from "@/hooks/use-fit-box";
 import { CroppedImage } from "@/components/cropped-image";
+import {
+  BUTTON_PRIMARY,
+  BUTTON_SECONDARY,
+  SEGMENT_GROUP,
+  TOOLBAR,
+  TOOLBAR_LABEL,
+  segmentClass,
+} from "@/lib/styles";
 
 interface CropEditorProps {
   a: ImageItem;
@@ -103,25 +111,23 @@ export function CropEditor({ a, b, onConfirm, onCancel }: CropEditorProps) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-3 border-b border-zinc-800 px-4 py-2">
-        <span className="min-w-0 flex-1 truncate text-sm text-zinc-300">
-          裁剪区域
-          <span className="ml-2 text-xs text-zinc-500">
+      <div className={TOOLBAR}>
+        <span className="min-w-0 flex-1 truncate">
+          <span className="font-serif text-[15px] tracking-[0.2em] text-gold">裁剪区域</span>
+          <span className="ml-4 text-xs tracking-wider text-faint">
             框选关注区域，确认后将同时裁剪 A、B 两张图并生成新的一组副本
           </span>
         </span>
-        <div className="flex items-center gap-1 text-xs text-zinc-500">
-          底图
-          <div className="flex rounded-md p-0.5 ring-1 ring-zinc-700">
+        <div className="flex items-center gap-3">
+          <span className={TOOLBAR_LABEL}>底图</span>
+          <div className={SEGMENT_GROUP}>
             {(["a", "b"] as const).map((key) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setBg(key)}
                 title={key === "a" ? a.name : b.name}
-                className={`rounded px-2 py-0.5 text-xs transition-colors ${
-                  bg === key ? "bg-sky-600 text-white" : "text-zinc-400 hover:text-zinc-200"
-                }`}
+                className={segmentClass(bg === key)}
               >
                 {key.toUpperCase()}
               </button>
@@ -129,33 +135,26 @@ export function CropEditor({ a, b, onConfirm, onCancel }: CropEditorProps) {
           </div>
         </div>
         {sel && (
-          <span className="text-xs text-zinc-500 tabular-nums">
+          <span className="text-xs text-faint tabular-nums">
             x {sel.x.toFixed(1)}% · y {sel.y.toFixed(1)}% · w {sel.width.toFixed(1)}% · h {sel.height.toFixed(1)}%
           </span>
         )}
-        <button
-          type="button"
-          onClick={onCancel}
-          className="rounded-md px-3 py-1.5 text-sm text-zinc-300 ring-1 ring-zinc-700 hover:bg-zinc-800"
-        >
-          取消
-        </button>
-        <button
-          type="button"
-          disabled={!sel}
-          onClick={() => sel && onConfirm(sel)}
-          className="rounded-md bg-sky-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          确认裁剪
-        </button>
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={onCancel} className={BUTTON_SECONDARY}>
+            取消
+          </button>
+          <button type="button" disabled={!sel} onClick={() => sel && onConfirm(sel)} className={BUTTON_PRIMARY}>
+            确认裁剪
+          </button>
+        </div>
       </div>
 
-      <div className="min-h-0 flex-1 p-4">
+      <div className="min-h-0 flex-1 p-8">
         <div ref={ref} className="flex h-full w-full items-center justify-center">
           {box && (
             <div
               ref={stageRef}
-              className="checkerboard relative cursor-crosshair touch-none overflow-hidden rounded-lg select-none"
+              className="checkerboard relative cursor-crosshair touch-none overflow-hidden outline outline-line select-none"
               style={{ width: box.width, height: box.height }}
               onPointerDown={(e) => {
                 const p = pctPoint(e.clientX, e.clientY);
@@ -168,7 +167,7 @@ export function CropEditor({ a, b, onConfirm, onCancel }: CropEditorProps) {
               <CroppedImage item={item} />
               {sel && (
                 <div
-                  className="absolute cursor-move border border-sky-400"
+                  className="absolute cursor-move border border-gold"
                   style={{
                     left: `${sel.x}%`,
                     top: `${sel.y}%`,
@@ -185,7 +184,7 @@ export function CropEditor({ a, b, onConfirm, onCancel }: CropEditorProps) {
                   {HANDLES.map((h, i) => (
                     <div
                       key={i}
-                      className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-sm border border-sky-400 bg-white"
+                      className="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 border border-page bg-gold"
                       style={{ left: `${h.left}%`, top: `${h.top}%`, cursor: h.cursor }}
                       onPointerDown={(e) => {
                         e.stopPropagation();

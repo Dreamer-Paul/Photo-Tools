@@ -17,6 +17,15 @@ import {
   sizeFromWidth,
 } from "@/lib/collage";
 import { useFitBox } from "@/hooks/use-fit-box";
+import { EmptyState } from "@/components/empty-state";
+import {
+  BUTTON_PRIMARY,
+  FIELD,
+  SEGMENT_GROUP,
+  TOOLBAR,
+  TOOLBAR_LABEL,
+  segmentClass,
+} from "@/lib/styles";
 
 interface CollageAreaProps {
   items: ImageItem[];
@@ -83,24 +92,24 @@ export function CollageArea({ items }: CollageAreaProps) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex flex-wrap items-center gap-3 border-b border-zinc-800 px-4 py-2">
-        <div className="flex flex-wrap items-center gap-1">
-          <span className="mr-1 text-xs text-zinc-500">比例</span>
-          {ASPECT_RATIOS.map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              onClick={() => handleRatio(r)}
-              className={`rounded px-2 py-1 text-xs transition-colors ${
-                ratio.id === r.id ? "bg-sky-600 text-white" : "text-zinc-400 ring-1 ring-zinc-700 hover:text-zinc-200"
-              }`}
-            >
-              {r.label}
-            </button>
-          ))}
+      <div className={TOOLBAR}>
+        <div className="flex items-center gap-3">
+          <span className={TOOLBAR_LABEL}>比例</span>
+          <div className={SEGMENT_GROUP}>
+            {ASPECT_RATIOS.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                onClick={() => handleRatio(r)}
+                className={`${segmentClass(ratio.id === r.id)} tabular-nums`}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex items-center gap-1 text-xs text-zinc-400">
-          <span className="text-zinc-500">分辨率</span>
+        <div className="flex items-center gap-2 text-xs text-muted">
+          <span className={`${TOOLBAR_LABEL} mr-1`}>分辨率</span>
           <input
             type="number"
             min={1}
@@ -110,9 +119,9 @@ export function CollageArea({ items }: CollageAreaProps) {
             onKeyDown={(e) => {
               if (e.key === "Enter") (e.target as HTMLInputElement).blur();
             }}
-            className="w-20 rounded bg-zinc-900 px-1.5 py-1 text-zinc-200 ring-1 ring-zinc-700"
+            className={`${FIELD} w-20`}
           />
-          <span>×</span>
+          <span className="font-display text-base text-faint">×</span>
           <input
             type="number"
             min={1}
@@ -122,29 +131,33 @@ export function CollageArea({ items }: CollageAreaProps) {
             onKeyDown={(e) => {
               if (e.key === "Enter") (e.target as HTMLInputElement).blur();
             }}
-            className="w-20 rounded bg-zinc-900 px-1.5 py-1 text-zinc-200 ring-1 ring-zinc-700"
+            className={`${FIELD} w-20`}
           />
-          {WIDTH_PRESETS.map((w) => (
-            <button
-              key={w}
-              type="button"
-              onClick={() => applySize(sizeFromWidth(w, ratio))}
-              className="rounded px-2 py-1 text-zinc-400 ring-1 ring-zinc-700 hover:text-zinc-200"
-            >
-              {w} 宽
-            </button>
-          ))}
+          <div className="ml-2 flex gap-4">
+            {WIDTH_PRESETS.map((w) => (
+              <button
+                key={w}
+                type="button"
+                onClick={() => applySize(sizeFromWidth(w, ratio))}
+                className={`tabular-nums tracking-wider underline-offset-4 transition-colors hover:underline ${
+                  size.width === w ? "text-gold" : "text-muted hover:text-gold"
+                }`}
+              >
+                {w} 宽
+              </button>
+            ))}
+          </div>
         </div>
         {layouts.length > 0 && layout && (
-          <label className="flex items-center gap-1 text-xs text-zinc-400">
-            <span className="text-zinc-500">布局</span>
+          <label className="flex items-center gap-3 text-xs text-muted">
+            <span className={TOOLBAR_LABEL}>布局</span>
             <select
               value={layoutKey(layout)}
               onChange={(e) => {
                 const next = layouts.find((l) => layoutKey(l) === e.target.value);
                 if (next) setLayout(next);
               }}
-              className="max-w-52 rounded bg-zinc-900 px-1.5 py-1 text-zinc-200 ring-1 ring-zinc-700"
+              className={`${FIELD} max-w-56 cursor-pointer rounded-none`}
             >
               {layouts.map((l) => (
                 <option key={layoutKey(l)} value={layoutKey(l)}>
@@ -158,17 +171,14 @@ export function CollageArea({ items }: CollageAreaProps) {
           type="button"
           disabled={!layout || items.length === 0 || exporting}
           onClick={handleExport}
-          className="ml-auto rounded-md px-3 py-1 text-sm text-zinc-300 ring-1 ring-zinc-700 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
+          className={`${BUTTON_PRIMARY} ml-auto`}
         >
           {exporting ? "导出中…" : "导出 PNG"}
         </button>
       </div>
-      <div className="min-h-0 flex-1 p-4">
+      <div className="min-h-0 flex-1 p-8">
         {items.length === 0 || !layout ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-zinc-600">
-            <p className="text-lg">请选择图片</p>
-            <p className="text-sm">在左侧列表勾选要拼入的图片，顺序即格子顺序</p>
-          </div>
+          <EmptyState title="请选择图片" hint="在左侧列表勾选要拼入的图片，顺序即格子顺序" />
         ) : (
           <CollageCanvas items={items} layout={layout} aspect={aspect} />
         )}
@@ -217,8 +227,8 @@ function CollageCanvas({
   }, [box, items, images, layout]);
 
   return (
-    <div ref={ref} className="flex h-full w-full items-center justify-center bg-zinc-950">
-      {box && <canvas ref={canvasRef} className="block bg-black" />}
+    <div ref={ref} className="flex h-full w-full items-center justify-center">
+      {box && <canvas ref={canvasRef} className="block bg-black outline outline-line" />}
     </div>
   );
 }

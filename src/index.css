@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+:root {
+  --paper: oklch(0.155 0.006 75);
+  --ink: oklch(0.92 0.022 85);
+  --gold: oklch(0.76 0.095 80);
+  --danger: oklch(0.6 0.12 30);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--paper);
+  --color-panel: color-mix(in oklab, var(--ink) 3%, var(--paper));
+  --color-raised: color-mix(in oklab, var(--ink) 7%, var(--paper));
+  --color-ink: var(--ink);
+  --color-muted: color-mix(in oklab, var(--ink) 62%, var(--paper));
+  --color-faint: color-mix(in oklab, var(--ink) 38%, var(--paper));
+  --color-line: color-mix(in oklab, var(--gold) 16%, transparent);
+  --color-line-strong: color-mix(in oklab, var(--gold) 34%, transparent);
+  --color-gold: var(--gold);
+  --color-gold-bright: color-mix(in oklab, var(--gold) 72%, white);
+  --color-gold-wash: color-mix(in oklab, var(--gold) 8%, transparent);
+  --color-on-gold: var(--paper);
+  --color-danger: var(--danger);
+  --color-danger-wash: color-mix(in oklab, var(--danger) 14%, transparent);
+  --color-scrim: color-mix(in oklab, var(--paper) 72%, transparent);
+}
+
+@theme {
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-display: "Cormorant Garamond", "Noto Serif SC", serif;
+}
+
 html,
 body,
 #root {
@@ -9,10 +41,32 @@ body,
 body {
   margin: 0;
   overscroll-behavior: none;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--gold) 35%, transparent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--gold) 28%, transparent) transparent;
 }
 
 /* 透明图片的棋盘格底色 */
 .checkerboard {
-  background-image: conic-gradient(#3f3f46 0 25%, #27272a 0 50%, #3f3f46 0 75%, #27272a 0);
+  background-image: conic-gradient(
+    oklch(0.27 0.008 75) 0 25%,
+    oklch(0.21 0.007 75) 0 50%,
+    oklch(0.27 0.008 75) 0 75%,
+    oklch(0.21 0.007 75) 0
+  );
   background-size: 16px 16px;
 }

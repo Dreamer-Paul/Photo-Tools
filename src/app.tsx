@@ -7,6 +7,12 @@ import { ImageList } from "@/components/image-list";
 import { PreviewArea } from "@/components/preview-area";
 import { CropEditor } from "@/components/crop-editor";
 import { CollageArea } from "@/components/collage-area";
+import { SectionLabel } from "@/components/section-label";
+
+const TOOLS: { id: ToolId; label: string }[] = [
+  { id: "compare", label: "修图对比" },
+  { id: "collage", label: "拼图" },
+];
 
 function App() {
   const [tool, setTool] = useState<ToolId>("compare");
@@ -86,41 +92,39 @@ function App() {
   };
 
   return (
-    <div className="flex h-full flex-col bg-zinc-950 text-zinc-200">
-      <header className="flex items-center gap-4 border-b border-zinc-800 px-5 py-3">
-        <h1 className="text-base font-semibold text-zinc-50">保罗的图片工具</h1>
-        <div className="flex rounded-md p-0.5 ring-1 ring-zinc-700">
-          <button
-            type="button"
-            onClick={() => handleToolChange("compare")}
-            className={`rounded px-3 py-1 text-sm transition-colors ${
-              tool === "compare" ? "bg-sky-600 text-white" : "text-zinc-400 hover:text-zinc-200"
-            }`}
-          >
-            修图对比
-          </button>
-          <button
-            type="button"
-            onClick={() => handleToolChange("collage")}
-            className={`rounded px-3 py-1 text-sm transition-colors ${
-              tool === "collage" ? "bg-sky-600 text-white" : "text-zinc-400 hover:text-zinc-200"
-            }`}
-          >
-            拼图
-          </button>
+    <div className="flex h-full flex-col bg-page text-ink">
+      <header className="flex h-16 shrink-0 items-stretch gap-12 border-b border-line px-8">
+        <div className="flex items-center gap-3">
+          <span aria-hidden className="h-2 w-2 rotate-45 bg-gold" />
+          <h1 className="font-serif text-lg font-medium tracking-[0.12em] text-ink">保罗的图片工具</h1>
         </div>
+        <nav className="flex items-stretch gap-8">
+          {TOOLS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              aria-current={tool === t.id ? "page" : undefined}
+              onClick={() => handleToolChange(t.id)}
+              className={`-mb-px border-b font-serif text-[15px] tracking-[0.2em] transition-colors ${
+                tool === t.id ? "border-gold text-gold" : "border-transparent text-muted hover:text-ink"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </nav>
       </header>
 
       <div className="flex min-h-0 flex-1">
-        <aside className="flex w-80 shrink-0 flex-col border-r border-zinc-800">
-          <section className="border-b border-zinc-800 p-4">
-            <h2 className="mb-2 text-xs font-medium tracking-wide text-zinc-500">添加图片</h2>
+        <aside className="flex w-80 shrink-0 flex-col border-r border-line bg-panel">
+          <section className="border-b border-line px-6 py-6">
+            <SectionLabel>添加图片</SectionLabel>
             <AddImages onAdd={handleAdd} />
           </section>
-          <section className="flex min-h-0 flex-1 flex-col p-4">
-            <h2 className="mb-2 text-xs font-medium tracking-wide text-zinc-500">
-              {tool === "compare" ? "选择图片（勾选两张进行对比）" : "选择图片（勾选要拼入的图片）"}
-            </h2>
+          <section className="flex min-h-0 flex-1 flex-col px-6 py-6">
+            <SectionLabel>
+              {tool === "compare" ? "选择图片 · 勾选两张进行对比" : "选择图片 · 勾选要拼入的图片"}
+            </SectionLabel>
             <div className="min-h-0 flex-1 overflow-y-auto">
               <ImageList
                 items={items}

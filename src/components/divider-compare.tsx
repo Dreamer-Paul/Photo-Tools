@@ -3,6 +3,7 @@ import type { ImageItem } from "@/types";
 import { clamp, croppedSize } from "@/lib/images";
 import { useFitBox } from "@/hooks/use-fit-box";
 import { CroppedImage } from "@/components/cropped-image";
+import { IMAGE_TAG } from "@/lib/styles";
 
 export function DividerCompare({ a, b }: { a: ImageItem; b: ImageItem }) {
   const [pos, setPos] = useState(50);
@@ -24,7 +25,7 @@ export function DividerCompare({ a, b }: { a: ImageItem; b: ImageItem }) {
       {box && (
         <div
           ref={stageRef}
-          className="checkerboard relative touch-none overflow-hidden rounded-lg select-none"
+          className="checkerboard relative touch-none overflow-hidden outline outline-line select-none"
           style={{ width: box.width, height: box.height }}
           onPointerDown={(e) => {
             dragging.current = true;
@@ -43,19 +44,15 @@ export function DividerCompare({ a, b }: { a: ImageItem; b: ImageItem }) {
             <CroppedImage item={a} />
           </div>
 
-          <span className="pointer-events-none absolute top-2 left-2 max-w-[40%] truncate rounded bg-black/60 px-2 py-0.5 text-xs text-white">
-            A · {a.name}
-          </span>
-          <span className="pointer-events-none absolute top-2 right-2 max-w-[40%] truncate rounded bg-black/60 px-2 py-0.5 text-xs text-white">
-            B · {b.name}
-          </span>
+          <span className={`${IMAGE_TAG} left-3 max-w-[40%]`}>A · {a.name}</span>
+          <span className={`${IMAGE_TAG} right-3 max-w-[40%]`}>B · {b.name}</span>
 
           <div
-            className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_4px_rgba(0,0,0,0.6)]"
+            className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-gold shadow-[0_0_6px_rgba(0,0,0,0.7)]"
             style={{ left: `${pos}%` }}
           >
-            <div className="absolute top-1/2 left-1/2 grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-white text-[10px] font-bold text-zinc-700 shadow-md">
-              ◀ ▶
+            <div className="absolute top-1/2 left-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rotate-45 cursor-ew-resize border border-gold bg-page shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
+              <div className="absolute inset-1.5 bg-gold" />
             </div>
           </div>
         </div>

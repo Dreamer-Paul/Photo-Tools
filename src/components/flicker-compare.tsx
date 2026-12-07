@@ -4,6 +4,7 @@ import { croppedSize } from "../lib/images";
 import { useFitBox } from "../hooks/use-fit-box";
 import { exportFlickerGif, downloadBlob } from "../lib/export-gif";
 import { CroppedImage } from "./cropped-image";
+import { BUTTON_PRIMARY, BUTTON_SECONDARY, IMAGE_TAG } from "../lib/styles";
 
 const FLICKER_INTERVAL_MS = 500;
 
@@ -36,37 +37,28 @@ export function FlickerCompare({ a, b }: { a: ImageItem; b: ImageItem }) {
   const current = showB ? b : a;
 
   return (
-    <div className="flex h-full flex-col gap-3">
+    <div className="flex h-full flex-col gap-6">
       <div ref={ref} className="flex min-h-0 flex-1 items-center justify-center">
         {box && (
           <div
-            className="checkerboard relative overflow-hidden rounded-lg select-none"
+            className="checkerboard relative overflow-hidden outline outline-line select-none"
             style={{ width: box.width, height: box.height }}
           >
             <CroppedImage item={a} />
             <div className="absolute inset-0" style={{ visibility: showB ? "visible" : "hidden" }}>
               <CroppedImage item={b} />
             </div>
-            <span className="pointer-events-none absolute top-2 left-2 max-w-[60%] truncate rounded bg-black/60 px-2 py-0.5 text-xs text-white">
+            <span className={`${IMAGE_TAG} left-3 max-w-[60%]`}>
               {showB ? "B" : "A"} · {current.name}
             </span>
           </div>
         )}
       </div>
-      <div className="flex items-center justify-center gap-2">
-        <button
-          type="button"
-          onClick={() => setPlaying((p) => !p)}
-          className="rounded-md px-3 py-1.5 text-sm text-zinc-300 ring-1 ring-zinc-700 hover:bg-zinc-800"
-        >
+      <div className="flex items-center justify-center gap-4">
+        <button type="button" onClick={() => setPlaying((p) => !p)} className={BUTTON_SECONDARY}>
           {playing ? "暂停" : "继续"}
         </button>
-        <button
-          type="button"
-          onClick={handleExport}
-          disabled={exporting}
-          className="rounded-md bg-sky-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-50"
-        >
+        <button type="button" onClick={handleExport} disabled={exporting} className={BUTTON_PRIMARY}>
           {exporting ? "导出中…" : "导出 GIF"}
         </button>
       </div>

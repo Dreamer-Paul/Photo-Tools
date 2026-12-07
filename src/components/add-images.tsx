@@ -26,10 +26,10 @@ export function AddImages({ onAdd }: { onAdd: (files: File[]) => void }) {
         setDragOver(false);
         handleFiles(e.dataTransfer.files);
       }}
-      className={`flex w-full cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed px-4 py-6 text-sm transition-colors ${
+      className={`group flex w-full cursor-pointer flex-col items-center gap-2 border px-4 py-8 transition-colors ${
         dragOver
-          ? "border-sky-400 bg-sky-400/10 text-sky-300"
-          : "border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-zinc-300"
+          ? "border-gold bg-gold-wash text-gold"
+          : "border-line-strong text-ink hover:border-gold hover:text-gold"
       }`}
     >
       <input
@@ -43,8 +43,9 @@ export function AddImages({ onAdd }: { onAdd: (files: File[]) => void }) {
           e.target.value = "";
         }}
       />
-      <span className="font-medium">点击、拖拽或粘贴图片</span>
-      <span className="text-xs text-zinc-500">支持 PNG / JPEG / WebP，Ctrl+V 可粘贴剪贴板图片</span>
+      <span aria-hidden className="font-display text-3xl leading-none font-medium">+</span>
+      <span className="font-serif text-sm tracking-[0.15em]">点击、拖拽或粘贴图片</span>
+      <span className="text-xs leading-relaxed text-faint">支持 PNG / JPEG / WebP，Ctrl+V 可粘贴剪贴板图片</span>
     </button>
   );
 }
