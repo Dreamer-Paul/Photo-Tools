@@ -2,7 +2,9 @@ import type { CompareMode, ImageItem } from "@/types";
 import { DividerCompare } from "./divider-compare";
 import { FlickerCompare } from "./flicker-compare";
 import { EmptyState } from "./empty-state";
-import { BUTTON_SECONDARY, SEGMENT_GROUP, TOOLBAR, segmentClass } from "@/lib/styles";
+import { Button } from "@/components/ui/button";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { TOOLBAR } from "@/lib/styles";
 
 interface PreviewAreaProps {
   a: ImageItem | null;
@@ -28,21 +30,15 @@ export function PreviewArea({ a, b, mode, onModeChange, onCrop }: PreviewAreaPro
   return (
     <div className="flex h-full flex-col">
       <div className={TOOLBAR}>
-        <div className={SEGMENT_GROUP}>
-          {MODES.map((m) => (
-            <button key={m.id} type="button" onClick={() => onModeChange(m.id)} className={segmentClass(mode === m.id)}>
-              {m.label}
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={onCrop}
-          title="框选一个区域，同时裁剪两张图，生成新的一组副本"
-          className={BUTTON_SECONDARY}
-        >
+        <SegmentedControl
+          label="对比方式"
+          value={mode}
+          options={MODES.map((m) => ({ value: m.id, label: m.label }))}
+          onValueChange={onModeChange}
+        />
+        <Button onClick={onCrop} title="框选一个区域，同时裁剪两张图，生成新的一组副本">
           裁剪区域
-        </button>
+        </Button>
         <span className="min-w-0 flex-1 truncate text-right text-xs tracking-wider text-faint">
           A · {a.name}
           <span className="mx-3 font-display text-sm text-gold italic">vs</span>B · {b.name}

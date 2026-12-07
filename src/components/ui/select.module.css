@@ -1,0 +1,38 @@
+.select,
+.select::picker(select) {
+  appearance: base-select;
+  border-radius: 0;
+}
+
+.select::picker(select) {
+  border: 1px solid color-mix(in oklab, var(--gold) 34%, transparent);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.25rem;
+  font: inherit;
+  font-size: 13px;
+}
+
+.select::picker-icon {
+  color: var(--gold);
+}
+
+.select option {
+  padding: 0.4rem 0.7rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.select option:hover,
+.select option:focus {
+  background: color-mix(in oklab, var(--gold) 8%, transparent);
+  color: var(--gold);
+}
+
+.select option:checked {
+  color: var(--gold);
+}
+
+.select option::checkmark {
+  color: var(--gold);
+}

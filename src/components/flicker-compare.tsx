@@ -4,7 +4,8 @@ import { croppedSize } from "../lib/images";
 import { useFitBox } from "../hooks/use-fit-box";
 import { exportFlickerGif, downloadBlob } from "../lib/export-gif";
 import { CroppedImage } from "./cropped-image";
-import { BUTTON_PRIMARY, BUTTON_SECONDARY, IMAGE_TAG } from "../lib/styles";
+import { Button } from "@/components/ui/button";
+import { IMAGE_TAG } from "../lib/styles";
 
 const FLICKER_INTERVAL_MS = 500;
 
@@ -55,12 +56,10 @@ export function FlickerCompare({ a, b }: { a: ImageItem; b: ImageItem }) {
         )}
       </div>
       <div className="flex items-center justify-center gap-4">
-        <button type="button" onClick={() => setPlaying((p) => !p)} className={BUTTON_SECONDARY}>
-          {playing ? "暂停" : "继续"}
-        </button>
-        <button type="button" onClick={handleExport} disabled={exporting} className={BUTTON_PRIMARY}>
+        <Button onClick={() => setPlaying((p) => !p)}>{playing ? "暂停" : "继续"}</Button>
+        <Button variant="primary" onClick={handleExport} disabled={exporting}>
           {exporting ? "导出中…" : "导出 GIF"}
-        </button>
+        </Button>
       </div>
     </div>
   );

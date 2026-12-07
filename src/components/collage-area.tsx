@@ -18,14 +18,11 @@ import {
 } from "@/lib/collage";
 import { useFitBox } from "@/hooks/use-fit-box";
 import { EmptyState } from "@/components/empty-state";
-import {
-  BUTTON_PRIMARY,
-  FIELD,
-  SEGMENT_GROUP,
-  TOOLBAR,
-  TOOLBAR_LABEL,
-  segmentClass,
-} from "@/lib/styles";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { Select } from "@/components/ui/select";
+import { TOOLBAR, TOOLBAR_LABEL } from "@/lib/styles";
 
 interface CollageAreaProps {
   items: ImageItem[];
@@ -95,43 +92,42 @@ export function CollageArea({ items }: CollageAreaProps) {
       <div className={TOOLBAR}>
         <div className="flex items-center gap-3">
           <span className={TOOLBAR_LABEL}>比例</span>
-          <div className={SEGMENT_GROUP}>
-            {ASPECT_RATIOS.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => handleRatio(r)}
-                className={`${segmentClass(ratio.id === r.id)} tabular-nums`}
-              >
-                {r.label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            label="比例"
+            value={ratio.id}
+            options={ASPECT_RATIOS.map((r) => ({ value: r.id, label: r.label }))}
+            onValueChange={(id) => {
+              const next = ASPECT_RATIOS.find((r) => r.id === id);
+              if (next) handleRatio(next);
+            }}
+          />
         </div>
         <div className="flex items-center gap-2 text-xs text-muted">
           <span className={`${TOOLBAR_LABEL} mr-1`}>分辨率</span>
-          <input
+          <Field
             type="number"
             min={1}
+            aria-label="宽度"
             value={widthDraft}
             onChange={(e) => setWidthDraft(e.target.value)}
             onBlur={commitWidth}
             onKeyDown={(e) => {
-              if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+              if (e.key === "Enter") e.currentTarget.blur();
             }}
-            className={`${FIELD} w-20`}
+            className="w-20"
           />
           <span className="font-display text-base text-faint">×</span>
-          <input
+          <Field
             type="number"
             min={1}
+            aria-label="高度"
             value={heightDraft}
             onChange={(e) => setHeightDraft(e.target.value)}
             onBlur={commitHeight}
             onKeyDown={(e) => {
-              if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+              if (e.key === "Enter") e.currentTarget.blur();
             }}
-            className={`${FIELD} w-20`}
+            className="w-20"
           />
           <div className="ml-2 flex gap-4">
             {WIDTH_PRESETS.map((w) => (
@@ -151,30 +147,30 @@ export function CollageArea({ items }: CollageAreaProps) {
         {layouts.length > 0 && layout && (
           <label className="flex items-center gap-3 text-xs text-muted">
             <span className={TOOLBAR_LABEL}>布局</span>
-            <select
+            <Select
               value={layoutKey(layout)}
               onChange={(e) => {
                 const next = layouts.find((l) => layoutKey(l) === e.target.value);
                 if (next) setLayout(next);
               }}
-              className={`${FIELD} max-w-56 cursor-pointer rounded-none`}
+              className="max-w-56"
             >
               {layouts.map((l) => (
                 <option key={layoutKey(l)} value={layoutKey(l)}>
                   {layoutOptionLabel(l, n)}
                 </option>
               ))}
-            </select>
+            </Select>
           </label>
         )}
-        <button
-          type="button"
+        <Button
+          variant="primary"
           disabled={!layout || items.length === 0 || exporting}
           onClick={handleExport}
-          className={`${BUTTON_PRIMARY} ml-auto`}
+          className="ml-auto"
         >
           {exporting ? "导出中…" : "导出 PNG"}
-        </button>
+        </Button>
       </div>
       <div className="min-h-0 flex-1 p-8">
         {items.length === 0 || !layout ? (

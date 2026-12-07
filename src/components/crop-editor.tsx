@@ -3,14 +3,9 @@ import type { Crop, ImageItem } from "@/types";
 import { clamp, croppedSize } from "@/lib/images";
 import { useFitBox } from "@/hooks/use-fit-box";
 import { CroppedImage } from "@/components/cropped-image";
-import {
-  BUTTON_PRIMARY,
-  BUTTON_SECONDARY,
-  SEGMENT_GROUP,
-  TOOLBAR,
-  TOOLBAR_LABEL,
-  segmentClass,
-} from "@/lib/styles";
+import { Button } from "@/components/ui/button";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { TOOLBAR, TOOLBAR_LABEL } from "@/lib/styles";
 
 interface CropEditorProps {
   a: ImageItem;
@@ -120,19 +115,15 @@ export function CropEditor({ a, b, onConfirm, onCancel }: CropEditorProps) {
         </span>
         <div className="flex items-center gap-3">
           <span className={TOOLBAR_LABEL}>底图</span>
-          <div className={SEGMENT_GROUP}>
-            {(["a", "b"] as const).map((key) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setBg(key)}
-                title={key === "a" ? a.name : b.name}
-                className={segmentClass(bg === key)}
-              >
-                {key.toUpperCase()}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            label="底图"
+            value={bg}
+            options={[
+              { value: "a", label: "A", title: a.name },
+              { value: "b", label: "B", title: b.name },
+            ]}
+            onValueChange={setBg}
+          />
         </div>
         {sel && (
           <span className="text-xs text-faint tabular-nums">
@@ -140,12 +131,10 @@ export function CropEditor({ a, b, onConfirm, onCancel }: CropEditorProps) {
           </span>
         )}
         <div className="flex items-center gap-3">
-          <button type="button" onClick={onCancel} className={BUTTON_SECONDARY}>
-            取消
-          </button>
-          <button type="button" disabled={!sel} onClick={() => sel && onConfirm(sel)} className={BUTTON_PRIMARY}>
+          <Button onClick={onCancel}>取消</Button>
+          <Button variant="primary" disabled={!sel} onClick={() => sel && onConfirm(sel)}>
             确认裁剪
-          </button>
+          </Button>
         </div>
       </div>
 
