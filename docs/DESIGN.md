@@ -73,7 +73,7 @@ Photo-Tools 的界面风格：**深黑底、香槟金点缀、衬线标题、直
 
 | 层级 | 类名 | 示例 |
 |------|------|------|
-| 品牌名 | `font-serif text-lg tracking-[0.12em]` | 保罗的图片工具 |
+| 品牌名 | `font-serif text-lg tracking-[0.12em]` | 鉴影 - 保罗的图片工具 |
 | 工具切换 | `font-serif text-[15px] tracking-[0.2em]` | 修图对比 / 拼图 |
 | 空状态标题 | `font-serif text-2xl tracking-[0.2em]` | 已选 0 / 2 张图片 |
 | 按钮 / 分段 | `text-[13px] tracking-[0.12em]～[0.15em]` | 导出 PNG |

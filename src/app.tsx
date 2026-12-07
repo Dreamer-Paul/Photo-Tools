@@ -2,12 +2,15 @@ import { useMemo, useState } from "react";
 import type { CompareMode, Crop, ImageItem, ToolId } from "@/types";
 import { composeCrop, loadImageItem, randomId } from "@/lib/images";
 import { usePasteImages } from "@/hooks/use-paste-images";
+import { useWindowFileDrop } from "@/hooks/use-window-file-drop";
 import { AddImages } from "@/components/add-images";
+import { FileDropOverlay } from "@/components/file-drop-overlay";
 import { ImageList } from "@/components/image-list";
 import { PreviewArea } from "@/components/preview-area";
 import { CropEditor } from "@/components/crop-editor";
 import { CollageArea } from "@/components/collage-area";
 import { SectionLabel } from "@/components/section-label";
+import { IconGithub } from "./components/icons";
 
 const TOOLS: { id: ToolId; label: string }[] = [
   { id: "compare", label: "修图对比" },
@@ -47,6 +50,7 @@ function App() {
   };
 
   usePasteImages(handleAdd);
+  const fileDragActive = useWindowFileDrop(handleAdd);
 
   const handleToggle = (id: string) => {
     setSelectedIds((prev) => {
@@ -96,7 +100,7 @@ function App() {
       <header className="flex h-16 shrink-0 items-stretch gap-12 border-b border-line px-8">
         <div className="flex items-center gap-3">
           <span aria-hidden className="h-2 w-2 rotate-45 bg-gold" />
-          <h1 className="font-serif text-lg font-medium tracking-[0.12em] text-ink">保罗的图片工具</h1>
+          <h1 className="font-serif text-lg font-medium tracking-[0.12em] text-ink">鉴影</h1>
         </div>
         <nav className="flex items-stretch gap-8">
           {TOOLS.map((t) => (
@@ -105,7 +109,7 @@ function App() {
               type="button"
               aria-current={tool === t.id ? "page" : undefined}
               onClick={() => handleToolChange(t.id)}
-              className={`-mb-px border-b font-serif text-[15px] tracking-[0.2em] transition-colors ${
+              className={`-mb-px border-b font-serif text-[15px] tracking-[0.2em] transition-colors cursor-pointer ${
                 tool === t.id ? "border-gold text-gold" : "border-transparent text-muted hover:text-ink"
               }`}
             >
@@ -113,6 +117,11 @@ function App() {
             </button>
           ))}
         </nav>
+        <div className="ml-auto flex items-center gap-2">
+          <a className="text-muted hover:text-ink transition-colors" href="https://github.com/Dreamer-Paul/Photo-Tools" target="_blank" rel="noopener noreferrer" title="GitHub">
+            <IconGithub className="h-6 w-6" />
+          </a>
+        </div>
       </header>
 
       <div className="flex min-h-0 flex-1">
@@ -147,6 +156,7 @@ function App() {
           )}
         </main>
       </div>
+      <FileDropOverlay active={fileDragActive} />
     </div>
   );
 }

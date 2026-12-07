@@ -1,8 +1,7 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 export function AddImages({ onAdd }: { onAdd: (files: File[]) => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [dragOver, setDragOver] = useState(false);
 
   const handleFiles = (list: FileList | null) => {
     if (!list) return;
@@ -16,21 +15,7 @@ export function AddImages({ onAdd }: { onAdd: (files: File[]) => void }) {
     <button
       type="button"
       onClick={() => inputRef.current?.click()}
-      onDragOver={(e) => {
-        e.preventDefault();
-        setDragOver(true);
-      }}
-      onDragLeave={() => setDragOver(false)}
-      onDrop={(e) => {
-        e.preventDefault();
-        setDragOver(false);
-        handleFiles(e.dataTransfer.files);
-      }}
-      className={`group flex w-full cursor-pointer flex-col items-center gap-2 border px-4 py-8 transition-colors ${
-        dragOver
-          ? "border-gold bg-gold-wash text-gold"
-          : "border-line-strong text-ink hover:border-gold hover:text-gold"
-      }`}
+      className="flex w-full cursor-pointer flex-col items-center gap-2 border border-line-strong px-4 py-8 text-ink transition-colors hover:border-gold hover:text-gold"
     >
       <input
         ref={inputRef}
